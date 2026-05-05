@@ -1,19 +1,43 @@
 package com.example.bookshop.book;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.example.bookshop.author.Author;
+import com.example.bookshop.category.Category;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 @Entity
 @Data
 @NoArgsConstructor
-class Book {
+public class Book {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	long id;
+	private long id;
+
+	@Column(columnDefinition = "text")
+	private String description;
+
+	private String imageUrl;
+	private int stocks;
+	private String title;
+
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	@Column(name = "year_published")
+	private LocalDate yearPublished;
+	private double price;
+
+	@JoinColumn(name = "category_id")
+	@ManyToOne
+	private Category category;
+
+	@JoinColumn(name = "author_id")
+	@ManyToOne
+	private Author author;
+
 
 }
